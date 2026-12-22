@@ -1,0 +1,22 @@
+{
+  "title": "Geometric Boundary Rigidity (Burago-Ivanov / Michel), Schiffer's Conjecture, and Quantitative Pompeiu Stability (Lean 4)",
+  "upload_type": "software",
+  "description": "Standalone Lean 4 (v4.36.0) + Mathlib formalization uniting Schiffer's Conjecture and the Pompeiu Problem (3D ball counterexample and infinite radial spectrum, rotated box and non-spherical ellipsoid rigidity in all d >= 2, and Zalcman two-ball compactness-free explicit H^2 -> L^2 stability) with Michel's Boundary Rigidity Conjecture via the Burago-Ivanov (Annals of Mathematics, 2010) filling-volume calibration method and compactness-free intrinsic L^2 spectral-AM-GM stability.",
+  "creators": [
+    {
+      "name": "Niedzielski, Skyler"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "boundary rigidity",
+    "Burago-Ivanov",
+    "Michel conjecture",
+    "Schiffer conjecture",
+    "Pompeiu problem",
+    "inverse problems",
+    "formal verification"
+  ]
+}

@@ -1,0 +1,168 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Geometric Boundary Rigidity (Burago-Ivanov / Michel), Schiffer's Conjecture, and Quantitative Pompeiu Stability
+  description: 'Standalone Lean 4 (v4.36.0) + Mathlib formalization uniting two geometric
+    inverse-problem and rigidity pillars: (1) Schiffer''s Conjecture and the Pompeiu Problem—exact
+    3D ball counterexample with infinitely many explicit radial spherical-Bessel overdetermined
+    Neumann eigenfunctions (tan t = t), complete Schiffer overdetermined Neumann rigidity for
+    arbitrary rotated boxes and non-spherical ellipsoids in all dimensions d >= 2, and Zalcman''s
+    3D two-ball (R and 2R) Pompeiu uniqueness paired with a compactness-free explicit global
+    H^2 -> L^2 stability bound with constant 9 / (pi^2 R^6); and (2) Michel''s Boundary Rigidity
+    Conjecture (1981) via the Burago-Ivanov (Annals of Mathematics, 2010) filling-volume
+    calibration method—exact 3D Piola-divergence degree identity on cubes Q_L, filling-volume
+    minimality L^3 <= Vol(Q_L, g), a compactness-free quantitative intrinsic L^2(Q_L, g)
+    spectral-AM-GM defect stability inequality with explicit dimension-only constant
+    6 (sqrt(3) + 1)^2, global nonlinear rigidity g = Phi^* I_3 when Vol(Q_L, g) = L^3, end-to-end
+    McShane boundary-distance extension bridge (under C^2 regularity of the McShane coordinate map),
+    and unconditional stability and rigidity for every continuous metric g >= I_3 on Q_L.'
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.AP
+  - math.DG
+  - math.CA
+  msc2020:
+  - 35R30
+  - 53C24
+  - 35N25
+sources:
+- title: Boundary rigidity and filling volume minimality of metrics close to a flat one
+  authors:
+  - Dmitri Burago
+  - Sergei Ivanov
+  type: paper
+  location: Annals of Mathematics (2) 171 (2010), no. 2, 1183-1211; doi:10.4007/annals.2010.171.1183
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Formalizes the 3D filling-volume calibration minimality L^3 <= Vol(Q_L, g) and nonlinear
+    boundary rigidity on cubes Q_L via the 3D Piola divergence identity and spectral AM-GM
+    inequality, paired with a compactness-free quantitative intrinsic L^2(Q_L, g) stability
+    estimate with explicit constant 6 (sqrt(3) + 1)^2. Note that michel_boundary_rigidity_from_mcshane_3D
+    assumes C^2 regularity of the McShane coordinate map (rather than performing external
+    mollification / approximation of Lipschitz distance functions), while
+    michel_metric_domination_stability_and_rigidity_3D needs no auxiliary smoothing assumption.
+- title: Sur la rigidite imposee par la longueur des geodesiques
+  authors:
+  - Rene Michel
+  type: paper
+  location: Inventiones mathematicae 65 (1981), no. 1, 71-84; EuDML doc/142840
+  relationship: background
+  author_endorsement: n/a
+  note: Formulates Michel's boundary rigidity conjecture and the boundary-distance determination
+    framework realized on 3D cubes Q_L in this package.
+- title: Spectral synthesis and the Pompeiu problem
+  authors:
+  - Leon Brown
+  - Bertram M. Schreiber
+  - B. Alan Taylor
+  type: paper
+  location: Annales de l'Institut Fourier 23 (1973), no. 3, 125-154; doi:10.5802/aif.474
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Formalizes the Fourier zero-sphere obstruction to the Pompeiu property, the 3D ball
+    counterexample with infinitely many Schiffer eigenfunctions, and complete Schiffer zero-sphere
+    rigidity for rotated boxes and non-spherical ellipsoids in all dimensions d >= 2.
+- title: Analyticity and the Pompeiu problem
+  authors:
+  - Lawrence Zalcman
+  type: paper
+  location: Archive for Rational Mechanics and Analysis 47 (1972), no. 3, 237-254; doi:10.1007/BF00250767
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Formalizes the 3D two-ball (R and 2R) Pompeiu uniqueness theorem and pairs it with an
+    explicit compactness-free global H^2 -> L^2 stability estimate with constant 9 / (pi^2 R^6).
+completeness:
+  scope: complete
+  note: All seven compared theorem proofs in Palomar/Solution.lean and all 43 public theorems
+    across SchifferPompeiuProblem.lean and MichelBoundaryRigidityBuragoIvanov.lean compile with
+    zero sorry and strictly standard Lean axioms (propext, Classical.choice, Quot.sound).
+    Palomar/Challenge.lean is the statement file containing seven deliberate sorry placeholders
+    checked against Palomar/Solution.lean. The end-to-end McShane theorem assumes C^2 regularity
+    of the McShane coordinate map rather than external Lipschitz mollification, while the
+    metric-domination stability and rigidity theorem (g >= I_3) requires no auxiliary smoothing
+    hypothesis.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.36.0 and Mathlib v4.36.0.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: cloud Linux VM
+    prompting_notes: Formalized exact radial spherical-Bessel Schiffer eigenfunctions, box and
+      ellipsoid Fourier zero-sphere rigidity via entire analytic continuation, explicit two-ball
+      Fourier lower bounds and Plancherel stability, spectral AM-GM matrix pullback defect
+      inequalities, C^1 cubic-Hermite curve concatenation for Riemannian distance triangle
+      inequality, McShane extensions, and 3D Piola divergence degree identity on cubes Q_L.
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents. Every proof is
+    checked by the Lean 4 kernel using strictly standard axioms. Thirteen supporting files under
+    MathlibExt/ include verbatim Apache-2.0 helpers from facebookresearch/atlas-lean (see NOTICE
+    and LICENSE.atlas).
+fidelity:
+  divergences: None between Palomar.Challenge and Palomar.Solution. Regarding Burago-Ivanov (2010),
+    burago_ivanov_filling_volume_stability_and_rigidity_3D states the calibration minimality,
+    quantitative L^2 stability, and rigidity directly for C^2 maps Phi fixing the boundary faces
+    of Q_L with ||nabla Phi_i||_{g^{-1}} <= 1, and michel_boundary_rigidity_from_mcshane_3D
+    assumes C^2 regularity of the McShane coordinate extension rather than constructing a
+    regularized approximation of Lipschitz functions; michel_metric_domination_stability_and_rigidity_3D
+    needs no auxiliary smoothing assumption.
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: Verified from scratch under Lean 4.36.0 / Mathlib v4.36.0 with zero sorry in all
+    proof-bearing modules, zero warnings, and all audited declarations strictly within
+    {propext, Classical.choice, Quot.sound}.
+alignment:
+  namespace: GeometricRigiditySchifferPompeiuChallenge
+  statements:
+  - source: Brown-Schreiber-Taylor (1973), 3D ball Pompeiu failure and infinite explicit spherical-Bessel Schiffer Neumann spectrum
+    lean: GeometricRigiditySchifferPompeiuChallenge.ball3D_not_hasPompeiuProperty_and_schiffer_eigenfunction
+    module: Palomar.Solution
+    status: proved
+    note: Combines exists_infinite_schiffer_ball_roots, ball3D_not_hasPompeiuProperty, and ball3D_explicit_schiffer_neumann_eigenfunction.
+  - source: Schiffer overdetermined Neumann rigidity for arbitrary rotated boxes in R^d (d >= 2)
+    lean: GeometricRigiditySchifferPompeiuChallenge.box_no_schiffer_overdetermined_eigenfunction_ND
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to MathlibExt.Analysis.Scattering.SchifferPompeiuProblem.box_no_schiffer_overdetermined_eigenfunction_ND.
+  - source: Brown-Schreiber-Taylor (1973), Schiffer / Pompeiu zero-sphere rigidity for all non-spherical ellipsoids in R^d (d >= 2)
+    lean: GeometricRigiditySchifferPompeiuChallenge.ellipsoid_no_schiffer_zero_sphere_ND
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to MathlibExt.Analysis.Scattering.SchifferPompeiuProblem.ellipsoid_no_schiffer_zero_sphere_ND.
+  - source: Zalcman (1972), 3D two-ball (R and 2R) Pompeiu uniqueness and compactness-free explicit global H^2 -> L^2 stability
+    lean: GeometricRigiditySchifferPompeiuChallenge.two_ball_pompeiu_stability_3D
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to MathlibExt.Analysis.Scattering.SchifferPompeiuProblem.two_ball_pompeiu_stability_3D.
+  - source: Burago-Ivanov (2010), 3D filling-volume minimality, quantitative L^2 spectral-AM-GM stability (constant 6(sqrt(3)+1)^2), and global nonlinear rigidity
+    lean: GeometricRigiditySchifferPompeiuChallenge.burago_ivanov_filling_volume_stability_and_rigidity_3D
+    module: Palomar.Solution
+    status: proved
+    note: Combines burago_ivanov_filling_volume_minimality_3D, burago_ivanov_quantitative_L2_stability_3D, and michel_boundary_rigidity_burago_ivanov_3D.
+  - source: Michel (1981) / Burago-Ivanov (2010), boundary rigidity and quantitative L^2 stability from boundary distance dominance via McShane extension (under C^2 regularity)
+    lean: GeometricRigiditySchifferPompeiuChallenge.michel_boundary_rigidity_from_mcshane_3D
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to MathlibExt.Analysis.Scattering.MichelBoundaryRigidityBuragoIvanov.michel_boundary_rigidity_from_mcshane_3D.
+  - source: Unconditional quantitative L^2 stability and rigidity for continuous metrics g >= I_3 on Q_L
+    lean: GeometricRigiditySchifferPompeiuChallenge.michel_metric_domination_stability_and_rigidity_3D
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to MathlibExt.Analysis.Scattering.MichelBoundaryRigidityBuragoIvanov.michel_metric_domination_stability_and_rigidity_3D.
+acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0). Supporting files in MathlibExt include 13 verbatim Apache-2.0 modules from facebookresearch/atlas-lean (see NOTICE and LICENSE.atlas).
+related_formalizations: []

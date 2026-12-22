@@ -1,0 +1,41 @@
+{
+  "challenge_module": "Palomar.Challenge",
+  "solution_module": "Palomar.Solution",
+  "theorem_names": [
+    "GeometricRigiditySchifferPompeiuChallenge.ball3D_not_hasPompeiuProperty_and_schiffer_eigenfunction",
+    "GeometricRigiditySchifferPompeiuChallenge.box_no_schiffer_overdetermined_eigenfunction_ND",
+    "GeometricRigiditySchifferPompeiuChallenge.ellipsoid_no_schiffer_zero_sphere_ND",
+    "GeometricRigiditySchifferPompeiuChallenge.two_ball_pompeiu_stability_3D",
+    "GeometricRigiditySchifferPompeiuChallenge.burago_ivanov_filling_volume_stability_and_rigidity_3D",
+    "GeometricRigiditySchifferPompeiuChallenge.michel_boundary_rigidity_from_mcshane_3D",
+    "GeometricRigiditySchifferPompeiuChallenge.michel_metric_domination_stability_and_rigidity_3D"
+  ],
+  "definition_names": [
+    "GeometricRigiditySchifferPompeiuChallenge.domainFourier",
+    "GeometricRigiditySchifferPompeiuChallenge.HasPompeiuProperty",
+    "GeometricRigiditySchifferPompeiuChallenge.HasSchifferZeroSphere",
+    "GeometricRigiditySchifferPompeiuChallenge.ballSchifferEigenfunc",
+    "GeometricRigiditySchifferPompeiuChallenge.boxCoordEquiv",
+    "GeometricRigiditySchifferPompeiuChallenge.boxCube",
+    "GeometricRigiditySchifferPompeiuChallenge.boxPoint",
+    "GeometricRigiditySchifferPompeiuChallenge.boxSetND",
+    "GeometricRigiditySchifferPompeiuChallenge.dirDeriv",
+    "GeometricRigiditySchifferPompeiuChallenge.stdBasis3",
+    "GeometricRigiditySchifferPompeiuChallenge.gradVec",
+    "GeometricRigiditySchifferPompeiuChallenge.clmToMat",
+    "GeometricRigiditySchifferPompeiuChallenge.pullbackMetric",
+    "GeometricRigiditySchifferPompeiuChallenge.metricPullbackDefect",
+    "GeometricRigiditySchifferPompeiuChallenge.riemSpeed",
+    "GeometricRigiditySchifferPompeiuChallenge.riemCurveLen",
+    "GeometricRigiditySchifferPompeiuChallenge.AdmissibleCurve",
+    "GeometricRigiditySchifferPompeiuChallenge.riemDist",
+    "GeometricRigiditySchifferPompeiuChallenge.mcshaneExt",
+    "GeometricRigiditySchifferPompeiuChallenge.riemVolumeBox"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

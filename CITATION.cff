@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, please cite it as below."
+title: "Geometric Boundary Rigidity (Burago-Ivanov / Michel), Schiffer's Conjecture, and Quantitative Pompeiu Stability (Lean 4)"
+type: software
+authors:
+  - family-names: Niedzielski
+    given-names: Skyler
+license: Apache-2.0
+repository-code: "https://github.com/ChironTheCentaur/rh-lab-geometric-rigidity-schiffer-pompeiu"
+version: "0.1.0"
+date-released: "2026-12-22"

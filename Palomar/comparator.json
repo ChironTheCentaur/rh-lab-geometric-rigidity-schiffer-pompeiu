@@ -13,7 +13,11 @@
     "GeometricRigiditySchifferPompeiuChallenge.convex_corner_domain_2D_no_schiffer_zero_sphere",
     "GeometricRigiditySchifferPompeiuChallenge.right_corner_domain_3D_no_schiffer_zero_sphere",
     "GeometricRigiditySchifferPompeiuChallenge.dihedral_corner_domain_3D_no_schiffer_zero_sphere",
-    "GeometricRigiditySchifferPompeiuChallenge.equilateralTriangle2D_and_triangularPrism3D_no_schiffer_zero_sphere"
+    "GeometricRigiditySchifferPompeiuChallenge.equilateralTriangle2D_and_triangularPrism3D_no_schiffer_zero_sphere",
+    "GeometricRigiditySchifferPompeiuChallenge.gromov_flat_filling_volume_minimality_lipschitz_3D",
+    "GeometricRigiditySchifferPompeiuChallenge.gromov_flat_filling_quantitative_stability_lipschitz_3D",
+    "GeometricRigiditySchifferPompeiuChallenge.gromov_flat_filling_approx_isometry_lipschitz_3D",
+    "GeometricRigiditySchifferPompeiuChallenge.euclidean_cube_boundary_filling_witness"
   ],
   "definition_names": [
     "GeometricRigiditySchifferPompeiuChallenge.domainFourier",
@@ -53,7 +57,8 @@
     "GeometricRigiditySchifferPompeiuChallenge.wedge3D",
     "GeometricRigiditySchifferPompeiuChallenge.wedgeCorner3D",
     "GeometricRigiditySchifferPompeiuChallenge.HasDihedralCorner3D",
-    "GeometricRigiditySchifferPompeiuChallenge.triangularPrism3D"
+    "GeometricRigiditySchifferPompeiuChallenge.triangularPrism3D",
+    "GeometricRigiditySchifferPompeiuChallenge.closedBox3"
   ],
   "permitted_axioms": [
     "propext",

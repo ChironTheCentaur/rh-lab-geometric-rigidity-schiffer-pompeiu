@@ -118,6 +118,9 @@ def riemDist {d : ℕ} (Ω : Set (Rd d)) (g : AnisoMatR d) (p q : Rd d) : ℝ :=
 def mcshaneExt {d : ℕ} (Ω B : Set (Rd d)) (g : AnisoMatR d) (φ : Rd d → ℝ) (x : Rd d) : ℝ :=
   sInf ((fun p => φ p + riemDist Ω g x p) '' B)
 
+def closedBox3 (a : ℝ) : Set R3 :=
+  {x : R3 | ∀ j : Fin 3, -a / 2 ≤ x j ∧ x j ≤ a / 2}
+
 def riemVolumeBox (L : ℝ) (g : AnisoMatR 3) : ℝ :=
   ∫ x in boxSetND stdBasis3 L, Real.sqrt (g x).det
 
@@ -369,6 +372,83 @@ prism `triangularPrism3D` admits a Schiffer zero-sphere for ANY `k > 0`. -/
 theorem equilateralTriangle2D_and_triangularPrism3D_no_schiffer_zero_sphere {k : ℝ} :
     ¬ HasSchifferZeroSphere equilateralTriangle2D k ∧
     ¬ HasSchifferZeroSphere triangularPrism3D k := by
+  sorry
+
+
+/-- **Unconditional 3D Gromov / Burago–Ivanov Flat Filling-Volume Minimality (Zero `C²` McShane
+Hypothesis):** boundary distance dominance `‖p - q‖ ≤ d_g(p, q)` on `B × B` implies `L³ ≤ Vol(Q_L, g)`. -/
+theorem gromov_flat_filling_volume_minimality_lipschitz_3D {L : ℝ} (hL : 0 < L)
+    {Ω B : Set R3} {g : AnisoMatR 3}
+    (hg_cont : Continuous g) (hg_pd : ∀ x, (g x).PosDef)
+    (hQ_sub_int : closedBox3 L ⊆ interior Ω)
+    (hB_sub : B ⊆ Ω)
+    (hfaces_B : ∀ j : Fin 3, ∀ y ∈ boxCube 2 L,
+      boxPoint stdBasis3 j (L / 2) y ∈ B ∧ boxPoint stdBasis3 j (-L / 2) y ∈ B)
+    (hconn : ∀ a ∈ Ω, ∀ b ∈ Ω, ∃ γ, AdmissibleCurve Ω a b γ)
+    (hdom : ∀ p ∈ B, ∀ q ∈ B, ‖p - q‖ ≤ riemDist Ω g p q) :
+    L ^ 3 ≤ riemVolumeBox L g := by
+  sorry
+
+/-- **Unconditional Compactness-Free Quantitative Intrinsic `L²` Stability (Zero `C²` McShane
+Hypothesis):** via `C²` mollified strictly `g`-1-Lipschitz maps `Φ` on `closedBox3 L` with explicit
+dimension-only constant `6 (√3 + 1)²`. -/
+theorem gromov_flat_filling_quantitative_stability_lipschitz_3D {L : ℝ} (hL : 0 < L)
+    {Ω B : Set R3} {g : AnisoMatR 3}
+    (hg_cont : Continuous g) (hg_pd : ∀ x, (g x).PosDef)
+    (hQ_sub_int : closedBox3 L ⊆ interior Ω)
+    (hB_sub : B ⊆ Ω)
+    (hfaces_B : ∀ j : Fin 3, ∀ y ∈ boxCube 2 L,
+      boxPoint stdBasis3 j (L / 2) y ∈ B ∧ boxPoint stdBasis3 j (-L / 2) y ∈ B)
+    (hconn : ∀ a ∈ Ω, ∀ b ∈ Ω, ∃ γ, AdmissibleCurve Ω a b γ)
+    (hdom : ∀ p ∈ B, ∀ q ∈ B, ‖p - q‖ ≤ riemDist Ω g p q)
+    {η : ℝ} (hη : 0 < η) :
+    ∃ (r : ℝ) (Φ : R3 → R3),
+      0 < r ∧ r < min η (L / 4) ∧
+      ContDiff ℝ 2 Φ ∧
+      (∀ x ∈ closedBox3 L, ∀ i : Fin 3,
+        dotProduct (gradVec (fun y => Φ y i) x)
+          ((g x)⁻¹.mulVec (gradVec (fun y => Φ y i) x)) ≤ 1) ∧
+      (∀ p ∈ B ∩ closedBox3 L, ‖Φ p - p‖ ≤ η) ∧
+      ∫ x in boxSetND stdBasis3 (L - 2 * r),
+          metricPullbackDefect (g x) (clmToMat (fderiv ℝ Φ x)) * Real.sqrt (g x).det ≤
+        6 * (Real.sqrt 3 + 1) ^ 2 * (riemVolumeBox L g - L ^ 3) + η := by
+  sorry
+
+/-- **Unconditional `C²` `η`-Approximate Isometries at Filling Equality `Vol(Q_L, g) = L³`.** -/
+theorem gromov_flat_filling_approx_isometry_lipschitz_3D {L : ℝ} (hL : 0 < L)
+    {Ω B : Set R3} {g : AnisoMatR 3}
+    (hg_cont : Continuous g) (hg_pd : ∀ x, (g x).PosDef)
+    (hQ_sub_int : closedBox3 L ⊆ interior Ω)
+    (hB_sub : B ⊆ Ω)
+    (hfaces_B : ∀ j : Fin 3, ∀ y ∈ boxCube 2 L,
+      boxPoint stdBasis3 j (L / 2) y ∈ B ∧ boxPoint stdBasis3 j (-L / 2) y ∈ B)
+    (hconn : ∀ a ∈ Ω, ∀ b ∈ Ω, ∃ γ, AdmissibleCurve Ω a b γ)
+    (hdom : ∀ p ∈ B, ∀ q ∈ B, ‖p - q‖ ≤ riemDist Ω g p q)
+    (hvol : riemVolumeBox L g = L ^ 3)
+    {η : ℝ} (hη : 0 < η) :
+    ∃ (r : ℝ) (Φ : R3 → R3),
+      0 < r ∧ r < min η (L / 4) ∧
+      ContDiff ℝ 2 Φ ∧
+      (∀ x ∈ closedBox3 L, ∀ i : Fin 3,
+        dotProduct (gradVec (fun y => Φ y i) x)
+          ((g x)⁻¹.mulVec (gradVec (fun y => Φ y i) x)) ≤ 1) ∧
+      (∀ p ∈ B ∩ closedBox3 L, ‖Φ p - p‖ ≤ η) ∧
+      ∫ x in boxSetND stdBasis3 (L - 2 * r),
+          metricPullbackDefect (g x) (clmToMat (fderiv ℝ Φ x)) * Real.sqrt (g x).det ≤ η := by
+  sorry
+
+/-- **Non-Vacuous Boundary-Only Euclidean Cube Witness (`B = ∂Q_L`, `g = I₃`, `Vol = L³`).** -/
+theorem euclidean_cube_boundary_filling_witness {L : ℝ} (hL : 0 < L) :
+    let g : AnisoMatR 3 := fun _ => 1
+    let Ω : Set R3 := Set.univ
+    let B : Set R3 := {x ∈ closedBox3 L | ∃ j : Fin 3, x j = L / 2 ∨ x j = -L / 2}
+    Continuous g ∧ (∀ x, (g x).PosDef) ∧
+    closedBox3 L ⊆ interior Ω ∧ B ⊆ Ω ∧
+    (∀ j : Fin 3, ∀ y ∈ boxCube 2 L,
+      boxPoint stdBasis3 j (L / 2) y ∈ B ∧ boxPoint stdBasis3 j (-L / 2) y ∈ B) ∧
+    (∀ a ∈ Ω, ∀ b ∈ Ω, ∃ γ, AdmissibleCurve Ω a b γ) ∧
+    (∀ p ∈ B, ∀ q ∈ B, ‖p - q‖ ≤ riemDist Ω g p q) ∧
+    riemVolumeBox L g = L ^ 3 := by
   sorry
 
 end

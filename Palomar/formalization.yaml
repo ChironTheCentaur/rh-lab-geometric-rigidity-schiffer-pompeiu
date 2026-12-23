@@ -1,23 +1,20 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: v0.4
 project:
-  name: Geometric Boundary Rigidity (Burago-Ivanov / Michel), Schiffer's Conjecture, Williams' Corner
-    Obstruction, and Quantitative Pompeiu Stability
-  description: 'Standalone Lean 4 (v4.36.0) + Mathlib formalization uniting Schiffer''s Conjecture, Williams''
-    corner obstruction, the Pompeiu Problem, and Michel''s Boundary Rigidity Conjecture via the Burago-Ivanov
-    (Annals of Mathematics, 2010) filling-volume calibration method: (1) exact 3D ball counterexample
-    with infinitely many explicit radial spherical-Bessel overdetermined Neumann eigenfunctions (tan t
-    = t), complete Schiffer overdetermined Neumann rigidity for arbitrary rotated boxes and non-spherical
-    ellipsoids in all dimensions d >= 2, and Zalcman''s 3D two-ball (R and 2R) Pompeiu uniqueness paired
-    with a compactness-free explicit global H^2 -> L^2 stability bound with constant 9 / (pi^2 R^6); (2)
-    unconditional complex-variety continuation of Schiffer zero-spheres onto {zeta . zeta = k^2} in C^d
-    for every bounded measurable domain and Williams'' (1976) corner obstruction ruling out Schiffer zero-spheres
-    for every bounded measurable 2D domain with any convex corner angle alpha in (0, pi) and every bounded
-    measurable 3D domain with any right corner or arbitrary dihedral-angle corner alpha in (0, pi) (explicitly
-    witnessed on the 2D equilateral triangle and 3D triangular prism); and (3) Burago-Ivanov 3D filling-volume
-    minimality L^3 <= Vol(Q_L, g), compactness-free quantitative intrinsic L^2(Q_L, g) stability with
-    constant 6 (sqrt(3) + 1)^2, global nonlinear rigidity g = Phi^* I_3, McShane boundary-distance extension
-    bridge, and unconditional stability and rigidity for every continuous metric g >= I_3 on Q_L.'
+  name: Geometric Boundary Rigidity (Gromov / Burago-Ivanov / Michel), Schiffer's Conjecture, Williams'
+    Corner Obstruction, and Quantitative Pompeiu Stability
+  description: 'Consolidated standalone Lean 4 (v4.36.0) + Mathlib formalization uniting Schiffer''s Conjecture,
+    Williams'' corner obstruction, the Pompeiu Problem, and Gromov (1983) / Burago-Ivanov (2010) / Michel
+    (1981) 3D geometric boundary rigidity: (1) exact 3D ball counterexample with infinitely many explicit
+    spherical-Bessel overdetermined Neumann eigenfunctions, complete Schiffer rigidity for rotated boxes
+    and non-spherical ellipsoids in all d >= 2, and Zalcman''s 3D two-ball Pompeiu uniqueness with compactness-free
+    H^2 -> L^2 stability constant 9/(pi^2 R^6); (2) unconditional complex-variety continuation of Schiffer
+    zero-spheres and Williams'' (1976) 2D/3D corner obstructions for arbitrary protruding angles alpha
+    in (0, pi); (3) Burago-Ivanov 3D filling-volume minimality, 6(sqrt(3)+1)^2 quantitative L^2 stability,
+    and nonlinear rigidity for C^2 maps and metrics g >= I_3; and (4) unconditional Gromov flat filling-volume
+    minimality L^3 <= Vol(Q_L, g), 6(sqrt(3)+1)^2 inner-cube L^2 stability, and C^2 eta-approximate isometries
+    directly from boundary distance dominance d_g >= d_{I_3} on B x B for raw Lipschitz McShane extensions
+    with ZERO C^2 regularity assumption and zero Rademacher machinery.'
   authors:
   - Skyler Niedzielski
   license: Apache-2.0
@@ -33,6 +30,17 @@ classification:
   - 53C24
   - 35N25
 sources:
+- title: Filling Riemannian manifolds
+  authors:
+  - Mikhael Gromov
+  type: paper
+  location: Journal of Differential Geometry 18 (1983), no. 1, 1-147; doi:10.4310/jdg/1214509283
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Formalizes unconditional 3D flat-target filling-volume minimality L^3 <= Vol(Q_L, g) and quantitative
+    inner-cube L^2 stability directly from boundary distance dominance ||p - q|| <= d_g(p, q) on B x B
+    via polynomial mollification of the raw Lipschitz McShane coordinate extension and smooth collar blending
+    (zero C^2 regularity assumption on the McShane map and zero Rademacher theorem).
 - title: Boundary rigidity and filling volume minimality of metrics close to a flat one
   authors:
   - Dmitri Burago
@@ -91,14 +99,12 @@ sources:
     complex geometrical optics (CGO) asymptotic lower bounds.
 completeness:
   scope: complete
-  note: All twelve compared theorem proofs in Palomar/Solution.lean and all supporting theorems across
-    SchifferPompeiuProblem.lean, SchifferCornerObstruction.lean, and MichelBoundaryRigidityBuragoIvanov.lean
-    compile with zero sorry, zero native_decide, and strictly standard Lean axioms (propext, Classical.choice,
-    Quot.sound). Palomar/Challenge.lean is the statement file containing twelve deliberate sorry placeholders
-    checked against Palomar/Solution.lean. The end-to-end McShane theorem assumes C^2 regularity of the
-    McShane coordinate map rather than external Lipschitz mollification, while the metric-domination stability
-    and rigidity theorem (g >= I_3) and all Williams 2D/3D corner obstruction theorems require no auxiliary
-    smoothing hypothesis.
+  note: All sixteen compared theorem proofs in Palomar/Solution.lean and all supporting theorems across
+    SchifferPompeiuProblem.lean, SchifferCornerObstruction.lean, MichelBoundaryRigidityBuragoIvanov.lean,
+    and GromovFlatFillingLipschitz3D.lean compile with zero sorry, zero native_decide, and strictly standard
+    Lean axioms (propext, Classical.choice, Quot.sound). Passing from C^2 eta-approximate isometries at
+    filling equality Vol(Q_L, g) = L^3 to a limiting global C^1 isometry (Arzela-Ascoli / Myers-Steenrod)
+    without the C^2 McShane hypothesis is left as future work and not claimed.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -124,12 +130,11 @@ automation:
     by the Lean 4 kernel using strictly standard axioms. Thirteen supporting files under MathlibExt/ include
     verbatim Apache-2.0 helpers from facebookresearch/atlas-lean (see NOTICE and LICENSE.atlas).
 fidelity:
-  divergences: None between Palomar.Challenge and Palomar.Solution. Regarding Burago-Ivanov (2010), burago_ivanov_filling_volume_stability_and_rigidity_3D
-    states the calibration minimality, quantitative L^2 stability, and rigidity directly for C^2 maps
-    Phi fixing the boundary faces of Q_L with ||nabla Phi_i||_{g^{-1}} <= 1, and michel_boundary_rigidity_from_mcshane_3D
-    assumes C^2 regularity of the McShane coordinate extension rather than constructing a regularized
-    approximation of Lipschitz functions; michel_metric_domination_stability_and_rigidity_3D needs no
-    auxiliary smoothing assumption.
+  divergences: None between Palomar.Challenge and Palomar.Solution. gromov_flat_filling_volume_minimality_lipschitz_3D,
+    gromov_flat_filling_quantitative_stability_lipschitz_3D, and gromov_flat_filling_approx_isometry_lipschitz_3D
+    remove the C^2 McShane assumption via C^2 polynomial mollification and collar blending; extracting
+    a limiting global C^1 isometry at equality Vol(Q_L, g) = L^3 without C^2 McShane regularity is left
+    as future work.
 review:
   status: self-assessed
   reviewers:
@@ -209,6 +214,29 @@ alignment:
     module: Palomar.Solution
     status: proved
     note: Combines equilateralTriangle2D_no_schiffer_zero_sphere and triangularPrism3D_no_schiffer_zero_sphere.
+  - source: Gromov (1983), unconditional 3D flat filling-volume minimality L^3 <= Vol(Q_L, g) for raw
+      Lipschitz McShane extensions
+    lean: GeometricRigiditySchifferPompeiuChallenge.gromov_flat_filling_volume_minimality_lipschitz_3D
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to GromovFlatFillingLipschitz3D.gromov_flat_filling_volume_minimality_lipschitz_3D.
+  - source: Unconditional compactness-free quantitative intrinsic L^2 stability on inner cubes Q_{L -
+      2r} with constant 6 (sqrt(3) + 1)^2 (zero C^2 McShane hypothesis)
+    lean: GeometricRigiditySchifferPompeiuChallenge.gromov_flat_filling_quantitative_stability_lipschitz_3D
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to GromovFlatFillingLipschitz3D.gromov_flat_filling_quantitative_stability_lipschitz_3D.
+  - source: Unconditional C^2 eta-approximate isometries at filling equality Vol(Q_L, g) = L^3
+    lean: GeometricRigiditySchifferPompeiuChallenge.gromov_flat_filling_approx_isometry_lipschitz_3D
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to GromovFlatFillingLipschitz3D.gromov_flat_filling_approx_isometry_lipschitz_3D.
+  - source: Non-vacuous boundary-only Euclidean cube witness (B = dQ_L, g = I_3, Vol = L^3)
+    lean: GeometricRigiditySchifferPompeiuChallenge.euclidean_cube_boundary_filling_witness
+    module: Palomar.Solution
+    status: proved
+    note: Restricts GromovFlatFillingLipschitz3D.euclidean_cube_filling_witness to the pure 2D boundary
+      faces B = dQ_L.
 acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0). Supporting files in MathlibExt include
   13 verbatim Apache-2.0 modules from facebookresearch/atlas-lean (see NOTICE and LICENSE.atlas).
 related_formalizations: []

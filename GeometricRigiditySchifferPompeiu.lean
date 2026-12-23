@@ -7,3 +7,4 @@ module
 public import MathlibExt.Analysis.Scattering.SchifferPompeiuProblem
 public import MathlibExt.Analysis.Scattering.MichelBoundaryRigidityBuragoIvanov
 public import MathlibExt.Analysis.Scattering.SchifferCornerObstruction
+public import MathlibExt.Analysis.Scattering.GromovFlatFillingLipschitz3D

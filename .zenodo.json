@@ -1,7 +1,7 @@
 {
-  "title": "Geometric Boundary Rigidity (Burago-Ivanov / Michel), Schiffer's Conjecture, Williams' Corner Obstruction, and Quantitative Pompeiu Stability (Lean 4)",
+  "title": "Geometric Boundary Rigidity (Gromov / Burago\u2013Ivanov / Michel), Schiffer's Conjecture, Williams' Corner Obstruction, and Quantitative Pompeiu Stability (Lean 4)",
   "upload_type": "software",
-  "description": "Standalone Lean 4 (v4.36.0) + Mathlib formalization uniting Schiffer's Conjecture, Williams' corner obstruction, the Pompeiu Problem, and Michel's Boundary Rigidity Conjecture via the Burago-Ivanov (Annals of Mathematics, 2010) filling-volume calibration method: (1) exact 3D ball counterexample with infinitely many explicit radial spherical-Bessel overdetermined Neumann eigenfunctions (tan t = t), complete Schiffer overdetermined Neumann rigidity for arbitrary rotated boxes and non-spherical ellipsoids in all dimensions d >= 2, and Zalcman's 3D two-ball (R and 2R) Pompeiu uniqueness paired with a compactness-free explicit global H^2 -> L^2 stability bound with constant 9 / (pi^2 R^6); (2) unconditional complex-variety continuation of Schiffer zero-spheres onto {zeta . zeta = k^2} in C^d for every bounded measurable domain and Williams' (1976) corner obstruction ruling out Schiffer zero-spheres for every bounded measurable 2D domain with any convex corner angle alpha in (0, pi) and every bounded measurable 3D domain with any right corner or arbitrary dihedral-angle corner alpha in (0, pi) (explicitly witnessed on the 2D equilateral triangle and 3D triangular prism); and (3) Burago-Ivanov 3D filling-volume minimality L^3 <= Vol(Q_L, g), compactness-free quantitative intrinsic L^2(Q_L, g) stability with constant 6 (sqrt(3) + 1)^2, global nonlinear rigidity g = Phi^* I_3, McShane boundary-distance extension bridge, and unconditional stability and rigidity for every continuous metric g >= I_3 on Q_L.",
+  "description": "Consolidated Lean 4.36.0 formalization uniting Schiffer's Conjecture, Williams' 2D/3D corner obstructions, Zalcman's quantitative 3D two-ball Pompeiu stability, Burago\u2013Ivanov / Michel 3D boundary rigidity, and unconditional Gromov flat filling-volume minimality and quantitative L\u00b2 stability for raw Lipschitz McShane extensions (zero C\u00b2 assumption).",
   "creators": [
     {
       "name": "Niedzielski, Skyler"
@@ -10,14 +10,12 @@
   "license": "Apache-2.0",
   "keywords": [
     "Lean 4",
-    "Mathlib",
-    "boundary rigidity",
+    "Gromov filling volume",
     "Burago-Ivanov",
-    "Michel conjecture",
+    "Michel boundary rigidity",
     "Schiffer conjecture",
-    "Williams corner obstruction",
     "Pompeiu problem",
-    "inverse problems",
+    "Williams corner obstruction",
     "formal verification"
   ]
 }

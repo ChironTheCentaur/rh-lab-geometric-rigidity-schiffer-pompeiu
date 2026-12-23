@@ -310,8 +310,13 @@ theorem convex_corner_domain_2D_no_schiffer_zero_sphere {Ω : Set R2} {R : ℝ} 
   have hcorner' : MathlibExt.Analysis.Scattering.SchifferCornerObstruction.HasConvexCorner2D Ω x₀ U α δ := by
     rcases hcorner with ⟨h1, h2, h3, h4, h5⟩
     refine ⟨h1, h2, h3, ?_, ?_⟩
-    · simpa [wedgeCorner2D, hw, MathlibExt.Analysis.Scattering.SchifferCornerObstruction.wedgeCorner2D] using h4
-    · simpa [wedge2D, hw, MathlibExt.Analysis.Scattering.SchifferCornerObstruction.wedge2D] using h5
+    · rintro _ ⟨_, ⟨y, hy, rfl⟩, rfl⟩
+      rw [← hw]
+      exact h4 ⟨wedgeCLM2D α y, ⟨y, hy, rfl⟩, rfl⟩
+    · intro x hx
+      rcases h5 hx with ⟨_, ⟨y, hy, rfl⟩, rfl⟩
+      rw [hw]
+      exact ⟨MathlibExt.Analysis.Scattering.SchifferCornerObstruction.wedgeCLM2D α y, ⟨y, hy, rfl⟩, rfl⟩
   exact MathlibExt.Analysis.Scattering.SchifferCornerObstruction.convex_corner_domain_2D_no_schiffer_zero_sphere
     hΩ_meas hΩ_bdd hcorner'
 
@@ -331,8 +336,13 @@ theorem dihedral_corner_domain_3D_no_schiffer_zero_sphere {Ω : Set R3} {R : ℝ
   have hcorner' : MathlibExt.Analysis.Scattering.SchifferCornerObstruction.HasDihedralCorner3D Ω x₀ U α δ := by
     rcases hcorner with ⟨h1, h2, h3, h4, h5⟩
     refine ⟨h1, h2, h3, ?_, ?_⟩
-    · simpa [wedgeCorner3D, hw, MathlibExt.Analysis.Scattering.SchifferCornerObstruction.wedgeCorner3D] using h4
-    · simpa [wedge3D, hw, MathlibExt.Analysis.Scattering.SchifferCornerObstruction.wedge3D] using h5
+    · rintro _ ⟨_, ⟨y, hy, rfl⟩, rfl⟩
+      rw [← hw]
+      exact h4 ⟨wedgeCLM3D α y, ⟨y, hy, rfl⟩, rfl⟩
+    · intro x hx
+      rcases h5 hx with ⟨_, ⟨y, hy, rfl⟩, rfl⟩
+      rw [hw]
+      exact ⟨MathlibExt.Analysis.Scattering.SchifferCornerObstruction.wedgeCLM3D α y, ⟨y, hy, rfl⟩, rfl⟩
   exact MathlibExt.Analysis.Scattering.SchifferCornerObstruction.dihedral_corner_domain_3D_no_schiffer_zero_sphere
     hΩ_meas hΩ_bdd hcorner'
 

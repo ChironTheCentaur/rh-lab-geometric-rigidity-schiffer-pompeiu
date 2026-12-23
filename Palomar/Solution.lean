@@ -458,7 +458,7 @@ theorem conformal_flat_filling_stability_and_rigidity_3D {L : ℝ} (hL : 0 < L) 
         ‖p - q‖ ≤ riemDist Set.univ (conformalMetric3 fun _ => (2 : ℝ)) p q) ∧
       riemVolumeBox L (conformalMetric3 fun _ => (2 : ℝ)) = 8 * L ^ 3 ∧
       L ^ 3 < riemVolumeBox L (conformalMetric3 fun _ => (2 : ℝ))) :=
-  ⟨fun hc hρ hΩ j hdom =>
+  ⟨fun {_} hc hρ {_} hΩ j hdom =>
       ⟨MathlibExt.Analysis.Scattering.ConformalFlatFillingRigidity3D.conformal_filling_volume_stability_3D
           hL hc hρ hΩ j hdom,
        MathlibExt.Analysis.Scattering.ConformalFlatFillingRigidity3D.conformal_filling_rigidity_3D

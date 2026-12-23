@@ -17,7 +17,8 @@
     "GeometricRigiditySchifferPompeiuChallenge.gromov_flat_filling_volume_minimality_lipschitz_3D",
     "GeometricRigiditySchifferPompeiuChallenge.gromov_flat_filling_quantitative_stability_lipschitz_3D",
     "GeometricRigiditySchifferPompeiuChallenge.gromov_flat_filling_approx_isometry_lipschitz_3D",
-    "GeometricRigiditySchifferPompeiuChallenge.euclidean_cube_boundary_filling_witness"
+    "GeometricRigiditySchifferPompeiuChallenge.euclidean_cube_boundary_filling_witness",
+    "GeometricRigiditySchifferPompeiuChallenge.conformal_flat_filling_stability_and_rigidity_3D"
   ],
   "definition_names": [
     "GeometricRigiditySchifferPompeiuChallenge.domainFourier",
@@ -58,7 +59,8 @@
     "GeometricRigiditySchifferPompeiuChallenge.wedgeCorner3D",
     "GeometricRigiditySchifferPompeiuChallenge.HasDihedralCorner3D",
     "GeometricRigiditySchifferPompeiuChallenge.triangularPrism3D",
-    "GeometricRigiditySchifferPompeiuChallenge.closedBox3"
+    "GeometricRigiditySchifferPompeiuChallenge.closedBox3",
+    "GeometricRigiditySchifferPompeiuChallenge.conformalMetric3"
   ],
   "permitted_axioms": [
     "propext",

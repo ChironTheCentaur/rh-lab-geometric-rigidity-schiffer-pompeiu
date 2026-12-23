@@ -121,6 +121,9 @@ def mcshaneExt {d : ℕ} (Ω B : Set (Rd d)) (g : AnisoMatR d) (φ : Rd d → �
 def closedBox3 (a : ℝ) : Set R3 :=
   {x : R3 | ∀ j : Fin 3, -a / 2 ≤ x j ∧ x j ≤ a / 2}
 
+def conformalMetric3 (ρ : R3 → ℝ) : AnisoMatR 3 :=
+  fun x => (ρ x ^ 2) • (1 : Matrix (Fin 3) (Fin 3) ℝ)
+
 def riemVolumeBox (L : ℝ) (g : AnisoMatR 3) : ℝ :=
   ∫ x in boxSetND stdBasis3 L, Real.sqrt (g x).det
 
@@ -449,6 +452,27 @@ theorem euclidean_cube_boundary_filling_witness {L : ℝ} (hL : 0 < L) :
     (∀ a ∈ Ω, ∀ b ∈ Ω, ∃ γ, AdmissibleCurve Ω a b γ) ∧
     (∀ p ∈ B, ∀ q ∈ B, ‖p - q‖ ≤ riemDist Ω g p q) ∧
     riemVolumeBox L g = L ^ 3 := by
+  sorry
+
+
+/-- **Exact 3D Conformal Flat Filling Stability & Rigidity (Zero `η` Loss, Opposite-Face Data):**
+for `g = ρ² I₃` (`ρ` continuous, positive) with `‖p - q‖ ≤ d_g(p, q)` between ONE opposite face
+pair of `Q_L`, proves `Vol(Q_L, ρ² I₃) ≥ L³ + 2 ∫_{Q_L} (ρ - 1)²`, exact rigidity
+`Vol = L³ ⟹ ∀ x ∈ closedBox3 L, ρ x = 1`, and the non-vacuous `ρ ≡ 2` witness (`Vol = 8 L³`). -/
+theorem conformal_flat_filling_stability_and_rigidity_3D {L : ℝ} (hL : 0 < L) :
+    (∀ {ρ : R3 → ℝ}, Continuous ρ → (∀ x, 0 < ρ x) → ∀ {Ω : Set R3}, closedBox3 L ⊆ Ω →
+      ∀ j : Fin 3,
+      (∀ y ∈ boxCube 2 L,
+        ‖boxPoint stdBasis3 j (-L / 2) y - boxPoint stdBasis3 j (L / 2) y‖ ≤
+          riemDist Ω (conformalMetric3 ρ) (boxPoint stdBasis3 j (-L / 2) y)
+            (boxPoint stdBasis3 j (L / 2) y)) →
+      L ^ 3 + 2 * ∫ x in boxSetND stdBasis3 L, (ρ x - 1) ^ 2 ≤
+          riemVolumeBox L (conformalMetric3 ρ) ∧
+        (riemVolumeBox L (conformalMetric3 ρ) = L ^ 3 → ∀ x ∈ closedBox3 L, ρ x = 1)) ∧
+    ((∀ p ∈ closedBox3 L, ∀ q ∈ closedBox3 L,
+        ‖p - q‖ ≤ riemDist Set.univ (conformalMetric3 fun _ => (2 : ℝ)) p q) ∧
+      riemVolumeBox L (conformalMetric3 fun _ => (2 : ℝ)) = 8 * L ^ 3 ∧
+      L ^ 3 < riemVolumeBox L (conformalMetric3 fun _ => (2 : ℝ))) := by
   sorry
 
 end

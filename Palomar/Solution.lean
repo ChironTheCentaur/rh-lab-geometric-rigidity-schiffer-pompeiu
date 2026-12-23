@@ -93,6 +93,9 @@ def mcshaneExt {d : ℕ} (Ω B : Set (Rd d)) (g : AnisoMatR d) (φ : Rd d → �
 def closedBox3 (a : ℝ) : Set R3 :=
   {x : R3 | ∀ j : Fin 3, -a / 2 ≤ x j ∧ x j ≤ a / 2}
 
+def conformalMetric3 (ρ : R3 → ℝ) : AnisoMatR 3 :=
+  fun x => (ρ x ^ 2) • (1 : Matrix (Fin 3) (Fin 3) ℝ)
+
 def riemVolumeBox (L : ℝ) (g : AnisoMatR 3) : ℝ :=
   ∫ x in boxSetND stdBasis3 L, Real.sqrt (g x).det
 
@@ -439,6 +442,29 @@ theorem euclidean_cube_boundary_filling_witness {L : ℝ} (hL : 0 < L) :
     rwa [hinner] at h
   · have h := MathlibExt.Analysis.Scattering.BoxGreensAlessandriniDtN.boxPoint_inner_same stdBasis3 j (-L / 2) y
     rwa [hinner] at h
+
+
+theorem conformal_flat_filling_stability_and_rigidity_3D {L : ℝ} (hL : 0 < L) :
+    (∀ {ρ : R3 → ℝ}, Continuous ρ → (∀ x, 0 < ρ x) → ∀ {Ω : Set R3}, closedBox3 L ⊆ Ω →
+      ∀ j : Fin 3,
+      (∀ y ∈ boxCube 2 L,
+        ‖boxPoint stdBasis3 j (-L / 2) y - boxPoint stdBasis3 j (L / 2) y‖ ≤
+          riemDist Ω (conformalMetric3 ρ) (boxPoint stdBasis3 j (-L / 2) y)
+            (boxPoint stdBasis3 j (L / 2) y)) →
+      L ^ 3 + 2 * ∫ x in boxSetND stdBasis3 L, (ρ x - 1) ^ 2 ≤
+          riemVolumeBox L (conformalMetric3 ρ) ∧
+        (riemVolumeBox L (conformalMetric3 ρ) = L ^ 3 → ∀ x ∈ closedBox3 L, ρ x = 1)) ∧
+    ((∀ p ∈ closedBox3 L, ∀ q ∈ closedBox3 L,
+        ‖p - q‖ ≤ riemDist Set.univ (conformalMetric3 fun _ => (2 : ℝ)) p q) ∧
+      riemVolumeBox L (conformalMetric3 fun _ => (2 : ℝ)) = 8 * L ^ 3 ∧
+      L ^ 3 < riemVolumeBox L (conformalMetric3 fun _ => (2 : ℝ))) :=
+  ⟨fun hc hρ hΩ j hdom =>
+      ⟨MathlibExt.Analysis.Scattering.ConformalFlatFillingRigidity3D.conformal_filling_volume_stability_3D
+          hL hc hρ hΩ j hdom,
+       MathlibExt.Analysis.Scattering.ConformalFlatFillingRigidity3D.conformal_filling_rigidity_3D
+          hL hc hρ hΩ j hdom⟩,
+   let hw := MathlibExt.Analysis.Scattering.ConformalFlatFillingRigidity3D.conformal_filling_witnesses hL
+   ⟨hw.1, hw.2.1, hw.2.2.1⟩⟩
 
 end
 end GeometricRigiditySchifferPompeiuChallenge

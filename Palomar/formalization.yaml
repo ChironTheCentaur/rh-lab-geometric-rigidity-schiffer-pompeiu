@@ -99,12 +99,14 @@ sources:
     complex geometrical optics (CGO) asymptotic lower bounds.
 completeness:
   scope: complete
-  note: All sixteen compared theorem proofs in Palomar/Solution.lean and all supporting theorems across
+  note: All seventeen compared theorem proofs in Palomar/Solution.lean and all supporting theorems across
     SchifferPompeiuProblem.lean, SchifferCornerObstruction.lean, MichelBoundaryRigidityBuragoIvanov.lean,
-    and GromovFlatFillingLipschitz3D.lean compile with zero sorry, zero native_decide, and strictly standard
-    Lean axioms (propext, Classical.choice, Quot.sound). Passing from C^2 eta-approximate isometries at
-    filling equality Vol(Q_L, g) = L^3 to a limiting global C^1 isometry (Arzela-Ascoli / Myers-Steenrod)
-    without the C^2 McShane hypothesis is left as future work and not claimed.
+    GromovFlatFillingLipschitz3D.lean, and ConformalFlatFillingRigidity3D.lean compile with zero sorry,
+    zero native_decide, and strictly standard Lean axioms (propext, Classical.choice, Quot.sound). Conformal
+    flat filling settles exact equality rigidity (Vol = L^3 => rho = 1 on [-L/2, L/2]^3) and sharp constant-2
+    L^2 stability with zero eta loss; extracting a limiting global C^1 isometry for general non-conformal
+    metrics without C^2 McShane regularity and proving Mukhometov's Santalo volume bound from equal boundary
+    distances alone remain outside scope.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -237,6 +239,13 @@ alignment:
     status: proved
     note: Restricts GromovFlatFillingLipschitz3D.euclidean_cube_filling_witness to the pure 2D boundary
       faces B = dQ_L.
+  - source: Exact 3D conformal flat filling stability (Vol >= L^3 + 2 int (rho - 1)^2) and equality rigidity
+      (Vol = L^3 => rho = 1) from opposite-face distance domination
+    lean: GeometricRigiditySchifferPompeiuChallenge.conformal_flat_filling_stability_and_rigidity_3D
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to ConformalFlatFillingRigidity3D.conformal_filling_volume_stability_3D, conformal_filling_rigidity_3D,
+      and conformal_filling_witnesses.
 acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0). Supporting files in MathlibExt include
   13 verbatim Apache-2.0 modules from facebookresearch/atlas-lean (see NOTICE and LICENSE.atlas).
 related_formalizations: []

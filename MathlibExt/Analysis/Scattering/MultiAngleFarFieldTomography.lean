@@ -1,9 +1,7 @@
 /-
-Copyright (c) 2026 Skyler Niedzielski (GitHub: ChironTheCentaur). All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Skyler Niedzielski
+Copyright 2026 Skyler Niedzielski.
+Licensed under the Apache License, Version 2.0 (see LICENSE).
 -/
-
 module
 
 public import Mathlib.Analysis.Calculus.MeanValue

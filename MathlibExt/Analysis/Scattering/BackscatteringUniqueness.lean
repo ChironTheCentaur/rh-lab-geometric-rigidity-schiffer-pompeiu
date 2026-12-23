@@ -14,7 +14,7 @@ public import MathlibExt.Analysis.Scattering.HelmholtzVolumeScattering
 public import MathlibExt.MeasureTheory.Geometry.SphericalCoordinates
 
 /-!
-# Multi-Frequency Born & 3D Nonlinear Schrödinger Backscattering Uniqueness
+# Multi-Frequency Born & 3D Nonlinear Schrödinger Backscattering Uniqueness (`AH45`)
 
 This module formalizes the **Inverse Backscattering Problem** for the Schrödinger operator
 `(-Δ + q) u = k² u` (monostatic scattering data `B_q(k, θ) = A_q(k, -θ, θ)` with observation
@@ -2779,7 +2779,7 @@ end HighFreqAndNonlinearUniqueness
 
 section Capstone
 
-/-- **Unified Backscattering Uniqueness & Stability Capstone:**
+/-- **Unified Backscattering Uniqueness & Stability Capstone (`AH45`):**
 bundles all five pillars of the inverse backscattering problem for `(-Δ + q) u = k² u`:
 1. Exact multi-frequency Born closed-form inversion & isometric `L²` stability (`∀ d ≥ 1`).
 2. Limited-band, limited-aperture Born backscattering uniqueness (`∀ d ≥ 1`).

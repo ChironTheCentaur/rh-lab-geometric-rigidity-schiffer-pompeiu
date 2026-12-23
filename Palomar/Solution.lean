@@ -93,6 +93,87 @@ def mcshaneExt {d : ℕ} (Ω B : Set (Rd d)) (g : AnisoMatR d) (φ : Rd d → �
 def riemVolumeBox (L : ℝ) (g : AnisoMatR 3) : ℝ :=
   ∫ x in boxSetND stdBasis3 L, Real.sqrt (g x).det
 
+abbrev R2 := EuclideanSpace ℝ (Fin 2)
+
+/-- Complexified domain Fourier transform evaluated at complex wavevector `ξre + i ξim ∈ ℂᵈ`:
+`∫_{x ∈ Ω} exp(i (⟨ξre, x⟩ + i ⟨ξim, x⟩)) dx`. -/
+def domainFourierComplex {d : ℕ} (Ω : Set (Rd d)) (ξre ξim : Rd d) : ℂ :=
+  ∫ x in Ω, Complex.exp (Complex.I * (((⟪ξre, x⟫ : ℝ) : ℂ) + Complex.I * ((⟪ξim, x⟫ : ℝ) : ℂ)))
+
+/-- Open positive quadrant `{x ∈ ℝ² | 0 < x₀ ∧ 0 < x₁}`. -/
+def quadrant2D : Set R2 := {x : R2 | ∀ j : Fin 2, 0 < x j}
+
+/-- Open 2D corner square `{x ∈ ℝ² | ∀ j, 0 < x j ∧ x j < δ}`. -/
+def cornerSquare2D (δ : ℝ) : Set R2 := {x : R2 | ∀ j : Fin 2, 0 < x j ∧ x j < δ}
+
+/-- Linear shear map mapping the positive quadrant onto the convex sector of opening angle `α`. -/
+def wedgeCLM2D (α : ℝ) : R2 →L[ℝ] R2 :=
+  LinearMap.toContinuousLinearMap
+    { toFun := fun y => WithLp.toLp 2 ![y 0 + Real.cos α * y 1, Real.sin α * y 1]
+      map_add' := fun x y => by ext i; fin_cases i <;> simp <;> ring
+      map_smul' := fun c x => by ext i; fin_cases i <;> simp <;> ring }
+
+/-- Open infinite 2D wedge of opening angle `α`. -/
+def wedge2D (α : ℝ) : Set R2 := wedgeCLM2D α '' quadrant2D
+
+/-- Open 2D corner rhombus of side `δ` and opening angle `α`. -/
+def wedgeCorner2D (α δ : ℝ) : Set R2 := wedgeCLM2D α '' cornerSquare2D δ
+
+/-- `Ω ⊂ ℝ²` has a protruding convex corner of opening angle `α ∈ (0, π)` and size `δ > 0` at
+vertex `x₀` in orthogonal orientation `U`. -/
+def HasConvexCorner2D (Ω : Set R2) (x₀ : R2) (U : R2 ≃ₗᵢ[ℝ] R2) (α δ : ℝ) : Prop :=
+  0 < α ∧ α < Real.pi ∧ 0 < δ ∧
+    ((fun y => x₀ + U y) '' wedgeCorner2D α δ) ⊆ Ω ∧
+    Ω ⊆ ((fun y => x₀ + U y) '' wedge2D α)
+
+/-- Open equilateral triangle of side length `1` in `ℝ²` (`α = π / 3` at the origin). -/
+def equilateralTriangle2D : Set R2 :=
+  {x : R2 | 0 < x 1 ∧ x 1 < Real.sqrt 3 * x 0 ∧ Real.sqrt 3 * x 0 + x 1 < Real.sqrt 3}
+
+/-- Open positive octant `{x ∈ ℝ³ | ∀ j, 0 < x j}`. -/
+def octant3D : Set R3 := {x : R3 | ∀ j : Fin 3, 0 < x j}
+
+/-- Open 3D corner cube `{x ∈ ℝ³ | ∀ j, 0 < x j ∧ x j < δ}`. -/
+def cornerCube (δ : ℝ) : Set R3 := {x : R3 | ∀ j : Fin 3, 0 < x j ∧ x j < δ}
+
+/-- Translated and orthogonally rotated positive octant `x₀ + U(octant3D)`. -/
+def shiftedOctant3D (x₀ : R3) (U : R3 ≃ₗᵢ[ℝ] R3) : Set R3 :=
+  {x : R3 | U.symm (x - x₀) ∈ octant3D}
+
+/-- Translated and orthogonally rotated 3D corner cube `x₀ + U(cornerCube δ)`. -/
+def shiftedCornerCube (x₀ : R3) (U : R3 ≃ₗᵢ[ℝ] R3) (δ : ℝ) : Set R3 :=
+  {x : R3 | U.symm (x - x₀) ∈ cornerCube δ}
+
+/-- `Ω ⊂ ℝ³` has a right-angled protruding octant corner of size `δ > 0` at `x₀` in orientation `U`. -/
+def HasRightCorner3D (Ω : Set R3) (x₀ : R3) (U : R3 ≃ₗᵢ[ℝ] R3) (δ : ℝ) : Prop :=
+  0 < δ ∧ shiftedCornerCube x₀ U δ ⊆ Ω ∧ Ω ⊆ shiftedOctant3D x₀ U
+
+/-- Linear shear map mapping the positive octant onto the 3D prismatic wedge of dihedral angle `α`. -/
+def wedgeCLM3D (α : ℝ) : R3 →L[ℝ] R3 :=
+  LinearMap.toContinuousLinearMap
+    { toFun := fun y => WithLp.toLp 2 ![y 0 + Real.cos α * y 1, Real.sin α * y 1, y 2]
+      map_add' := fun x y => by ext i; fin_cases i <;> simp <;> ring
+      map_smul' := fun c x => by ext i; fin_cases i <;> simp <;> ring }
+
+/-- Open infinite 3D prismatic wedge of dihedral angle `α`. -/
+def wedge3D (α : ℝ) : Set R3 := wedgeCLM3D α '' octant3D
+
+/-- Open 3D corner prism of side `δ` and dihedral angle `α`. -/
+def wedgeCorner3D (α δ : ℝ) : Set R3 := wedgeCLM3D α '' cornerCube δ
+
+/-- `Ω ⊂ ℝ³` has a protruding prismatic corner of dihedral angle `α ∈ (0, π)` and size `δ > 0`
+at vertex `x₀` in orthogonal orientation `U`. -/
+def HasDihedralCorner3D (Ω : Set R3) (x₀ : R3) (U : R3 ≃ₗᵢ[ℝ] R3) (α δ : ℝ) : Prop :=
+  0 < α ∧ α < Real.pi ∧ 0 < δ ∧
+    ((fun y => x₀ + U y) '' wedgeCorner3D α δ) ⊆ Ω ∧
+    Ω ⊆ ((fun y => x₀ + U y) '' wedge3D α)
+
+/-- Open 3D equilateral triangular prism of side `1` and height `1` (`α = π / 3`). -/
+def triangularPrism3D : Set R3 :=
+  {x : R3 | 0 < x 1 ∧ x 1 < Real.sqrt 3 * x 0 ∧
+    Real.sqrt 3 * x 0 + x 1 < Real.sqrt 3 ∧ 0 < x 2 ∧ x 2 < 1}
+
+
 theorem ball3D_not_hasPompeiuProperty_and_schiffer_eigenfunction {R : ℝ} (hR : 0 < R) :
     (∀ n : ℕ, 1 ≤ n →
       ∃ t ∈ Set.Ioo ((n : ℝ) * π) ((n : ℝ) * π + π / 2), Real.sin t = t * Real.cos t) ∧
@@ -203,6 +284,63 @@ theorem michel_metric_domination_stability_and_rigidity_3D {L : ℝ} (hL : 0 < L
     (riemVolumeBox L g = L ^ 3 → ∀ x ∈ boxSetND stdBasis3 L, g x = 1) :=
   MathlibExt.Analysis.Scattering.MichelBoundaryRigidityBuragoIvanov.michel_metric_domination_stability_and_rigidity_3D
     hL hg_cont hg_pd hdom
+
+
+theorem hasSchifferZeroSphere_implies_zero_variety_ND {d : ℕ} {Ω : Set (Rd d)} {R k : ℝ}
+    (hΩ_meas : MeasurableSet Ω) (hΩ_bdd : Ω ⊆ closedBall (0 : Rd d) R)
+    (hzero : HasSchifferZeroSphere Ω k) {ξre ξim : Rd d}
+    (hre : ‖ξre‖ ^ 2 - ‖ξim‖ ^ 2 = k ^ 2) (horth : ⟪ξre, ξim⟫ = 0) :
+    domainFourierComplex Ω ξre ξim = 0 := by
+  let ξc : MathlibExt.Analysis.Scattering.FaddeevCGOInversionND.ComplexVec d := ⟨ξre, ξim⟩
+  have hvar : MathlibExt.Analysis.Scattering.FaddeevCGOInversionND.cdotND ξc ξc = (k : ℂ) ^ 2 := by
+    rw [MathlibExt.Analysis.Scattering.FaddeevCGOInversionND.cdotND_self]
+    change ((‖ξre‖ ^ 2 - ‖ξim‖ ^ 2 : ℝ) : ℂ) + Complex.I * ((2 * ⟪ξre, ξim⟫ : ℝ) : ℂ) = (k : ℂ) ^ 2
+    rw [hre, horth]
+    push_cast
+    ring
+  exact MathlibExt.Analysis.Scattering.SchifferCornerObstruction.hasSchifferZeroSphere_implies_zero_variety_ND
+    hΩ_meas hΩ_bdd hzero hvar
+
+theorem convex_corner_domain_2D_no_schiffer_zero_sphere {Ω : Set R2} {R : ℝ} {x₀ : R2}
+    {U : R2 ≃ₗᵢ[ℝ] R2} {α δ k : ℝ} (hΩ_meas : MeasurableSet Ω)
+    (hΩ_bdd : Ω ⊆ closedBall (0 : R2) R) (hcorner : HasConvexCorner2D Ω x₀ U α δ) :
+    ¬ HasSchifferZeroSphere Ω k := by
+  have hw : wedgeCLM2D α = MathlibExt.Analysis.Scattering.SchifferCornerObstruction.wedgeCLM2D α := by
+    ext y i; fin_cases i <;> rfl
+  have hcorner' : MathlibExt.Analysis.Scattering.SchifferCornerObstruction.HasConvexCorner2D Ω x₀ U α δ := by
+    rcases hcorner with ⟨h1, h2, h3, h4, h5⟩
+    refine ⟨h1, h2, h3, ?_, ?_⟩
+    · simpa [wedgeCorner2D, hw, MathlibExt.Analysis.Scattering.SchifferCornerObstruction.wedgeCorner2D] using h4
+    · simpa [wedge2D, hw, MathlibExt.Analysis.Scattering.SchifferCornerObstruction.wedge2D] using h5
+  exact MathlibExt.Analysis.Scattering.SchifferCornerObstruction.convex_corner_domain_2D_no_schiffer_zero_sphere
+    hΩ_meas hΩ_bdd hcorner'
+
+theorem right_corner_domain_3D_no_schiffer_zero_sphere {Ω : Set R3} {R : ℝ} {x₀ : R3}
+    {U : R3 ≃ₗᵢ[ℝ] R3} {δ k : ℝ} (hΩ_meas : MeasurableSet Ω)
+    (hΩ_bdd : Ω ⊆ closedBall (0 : R3) R) (hcorner : HasRightCorner3D Ω x₀ U δ) :
+    ¬ HasSchifferZeroSphere Ω k :=
+  MathlibExt.Analysis.Scattering.SchifferCornerObstruction.right_corner_domain_3D_no_schiffer_zero_sphere
+    hΩ_meas hΩ_bdd hcorner
+
+theorem dihedral_corner_domain_3D_no_schiffer_zero_sphere {Ω : Set R3} {R : ℝ} {x₀ : R3}
+    {U : R3 ≃ₗᵢ[ℝ] R3} {α δ k : ℝ} (hΩ_meas : MeasurableSet Ω)
+    (hΩ_bdd : Ω ⊆ closedBall (0 : R3) R) (hcorner : HasDihedralCorner3D Ω x₀ U α δ) :
+    ¬ HasSchifferZeroSphere Ω k := by
+  have hw : wedgeCLM3D α = MathlibExt.Analysis.Scattering.SchifferCornerObstruction.wedgeCLM3D α := by
+    ext y i; fin_cases i <;> rfl
+  have hcorner' : MathlibExt.Analysis.Scattering.SchifferCornerObstruction.HasDihedralCorner3D Ω x₀ U α δ := by
+    rcases hcorner with ⟨h1, h2, h3, h4, h5⟩
+    refine ⟨h1, h2, h3, ?_, ?_⟩
+    · simpa [wedgeCorner3D, hw, MathlibExt.Analysis.Scattering.SchifferCornerObstruction.wedgeCorner3D] using h4
+    · simpa [wedge3D, hw, MathlibExt.Analysis.Scattering.SchifferCornerObstruction.wedge3D] using h5
+  exact MathlibExt.Analysis.Scattering.SchifferCornerObstruction.dihedral_corner_domain_3D_no_schiffer_zero_sphere
+    hΩ_meas hΩ_bdd hcorner'
+
+theorem equilateralTriangle2D_and_triangularPrism3D_no_schiffer_zero_sphere {k : ℝ} :
+    ¬ HasSchifferZeroSphere equilateralTriangle2D k ∧
+    ¬ HasSchifferZeroSphere triangularPrism3D k :=
+  ⟨MathlibExt.Analysis.Scattering.SchifferCornerObstruction.equilateralTriangle2D_no_schiffer_zero_sphere,
+   MathlibExt.Analysis.Scattering.SchifferCornerObstruction.triangularPrism3D_no_schiffer_zero_sphere⟩
 
 end
 end GeometricRigiditySchifferPompeiuChallenge

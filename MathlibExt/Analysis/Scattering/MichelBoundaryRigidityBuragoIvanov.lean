@@ -1,7 +1,6 @@
 /-
-Copyright (c) 2026 ATLAS Formalization Project. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: ATLAS Formalization Project
+Copyright 2026 Skyler Niedzielski.
+Licensed under the Apache License, Version 2.0 (see LICENSE).
 -/
 module
 
@@ -12,7 +11,7 @@ public import Mathlib.Analysis.MeanInequalities
 
 /-!
 # Michel's Boundary Rigidity Conjecture: Burago–Ivanov Filling-Volume Minimality,
-# Compactness-Free Quantitative `L²` Stability & Global Nonlinear Rigidity
+# Compactness-Free Quantitative `L²` Stability & Global Nonlinear Rigidity (AH48)
 
 Formalizes René Michel's (1981) boundary rigidity conjecture on Euclidean cubes via the
 Burago–Ivanov (*Annals of Mathematics*, 2010) boundary-distance / filling-volume method,

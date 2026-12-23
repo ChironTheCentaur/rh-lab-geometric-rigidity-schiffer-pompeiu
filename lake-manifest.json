@@ -111,7 +111,7 @@
    "configFile": "lakefile.toml"
   }
  ],
- "name": "InverseScatteringTomography3D",
+ "name": "DiffractionTomography",
  "lakeDir": ".lake",
  "fixedToolchain": false
 }

@@ -8,7 +8,12 @@
     "GeometricRigiditySchifferPompeiuChallenge.two_ball_pompeiu_stability_3D",
     "GeometricRigiditySchifferPompeiuChallenge.burago_ivanov_filling_volume_stability_and_rigidity_3D",
     "GeometricRigiditySchifferPompeiuChallenge.michel_boundary_rigidity_from_mcshane_3D",
-    "GeometricRigiditySchifferPompeiuChallenge.michel_metric_domination_stability_and_rigidity_3D"
+    "GeometricRigiditySchifferPompeiuChallenge.michel_metric_domination_stability_and_rigidity_3D",
+    "GeometricRigiditySchifferPompeiuChallenge.hasSchifferZeroSphere_implies_zero_variety_ND",
+    "GeometricRigiditySchifferPompeiuChallenge.convex_corner_domain_2D_no_schiffer_zero_sphere",
+    "GeometricRigiditySchifferPompeiuChallenge.right_corner_domain_3D_no_schiffer_zero_sphere",
+    "GeometricRigiditySchifferPompeiuChallenge.dihedral_corner_domain_3D_no_schiffer_zero_sphere",
+    "GeometricRigiditySchifferPompeiuChallenge.equilateralTriangle2D_and_triangularPrism3D_no_schiffer_zero_sphere"
   ],
   "definition_names": [
     "GeometricRigiditySchifferPompeiuChallenge.domainFourier",
@@ -30,7 +35,25 @@
     "GeometricRigiditySchifferPompeiuChallenge.AdmissibleCurve",
     "GeometricRigiditySchifferPompeiuChallenge.riemDist",
     "GeometricRigiditySchifferPompeiuChallenge.mcshaneExt",
-    "GeometricRigiditySchifferPompeiuChallenge.riemVolumeBox"
+    "GeometricRigiditySchifferPompeiuChallenge.riemVolumeBox",
+    "GeometricRigiditySchifferPompeiuChallenge.domainFourierComplex",
+    "GeometricRigiditySchifferPompeiuChallenge.quadrant2D",
+    "GeometricRigiditySchifferPompeiuChallenge.cornerSquare2D",
+    "GeometricRigiditySchifferPompeiuChallenge.wedgeCLM2D",
+    "GeometricRigiditySchifferPompeiuChallenge.wedge2D",
+    "GeometricRigiditySchifferPompeiuChallenge.wedgeCorner2D",
+    "GeometricRigiditySchifferPompeiuChallenge.HasConvexCorner2D",
+    "GeometricRigiditySchifferPompeiuChallenge.equilateralTriangle2D",
+    "GeometricRigiditySchifferPompeiuChallenge.octant3D",
+    "GeometricRigiditySchifferPompeiuChallenge.cornerCube",
+    "GeometricRigiditySchifferPompeiuChallenge.shiftedOctant3D",
+    "GeometricRigiditySchifferPompeiuChallenge.shiftedCornerCube",
+    "GeometricRigiditySchifferPompeiuChallenge.HasRightCorner3D",
+    "GeometricRigiditySchifferPompeiuChallenge.wedgeCLM3D",
+    "GeometricRigiditySchifferPompeiuChallenge.wedge3D",
+    "GeometricRigiditySchifferPompeiuChallenge.wedgeCorner3D",
+    "GeometricRigiditySchifferPompeiuChallenge.HasDihedralCorner3D",
+    "GeometricRigiditySchifferPompeiuChallenge.triangularPrism3D"
   ],
   "permitted_axioms": [
     "propext",
